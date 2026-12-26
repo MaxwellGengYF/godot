@@ -35,6 +35,7 @@
 #include "core/templates/rb_map.h"
 #include "drivers/vulkan/rendering_context_driver_vulkan.h"
 #include "drivers/vulkan/rendering_shader_container_vulkan.h"
+#include "modules/modules_enabled.gen.h"
 #include "servers/rendering/rendering_device_driver.h"
 
 #ifdef DEBUG_ENABLED
@@ -162,8 +163,10 @@ class RenderingDeviceDriverVulkan : public RenderingDeviceDriver {
 	bool buffer_device_address_support = false;
 	bool vulkan_memory_model_support = false;
 	bool vulkan_memory_model_device_scope_support = false;
+#ifdef MODULE_LUISA_COMPUTE_ENABLED
 	bool synchronization_2_support = false; // VK_KHR_synchronization2 / Vulkan 1.3 core
 	bool timeline_semaphore_support = false; // Vulkan 1.2 core (promoted from VK_KHR_timeline_semaphore)
+#endif
 	AccelerationStructureCapabilities acceleration_structure_capabilities;
 	bool ray_query_support = false;
 	RaytracingCapabilities raytracing_capabilities;
